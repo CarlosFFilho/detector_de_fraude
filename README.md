@@ -24,7 +24,7 @@ O ponto central é o desbalanceamento: **99,83% das transações são normais e 
 1. **Transformação logarítmica em `Amount`.** A coluna tem ordem de grandeza muito superior às demais e é assimétrica. Foi criada `Amount_log = log1p(Amount)` e a coluna original foi removida.
 2. **Separação entre entradas e alvo.** `Class` é o alvo; as demais colunas (incluindo `Amount_log`) são as features.
 3. **Padronização com `StandardScaler`** (média 0, desvio padrão 1), para que variáveis em escalas diferentes contribuam de forma equilibrada.
-4. **Divisão treino/teste 70/30, estratificada** (`random_state=42`), mantendo a proporção de fraudes nos dois conjuntos. O teste ficou com 85.443 transações, sendo 148 fraudes.
+4. **Divisão treino/teste 70/30, estratificada**, mantendo a proporção de fraudes nos dois conjuntos. O teste ficou com 85.443 transações, sendo 148 fraudes.
 5. **Balanceamento do treino com SMOTE** Aplicado somente ao conjunto de treino, depois da divisão, para não contaminar o teste. As fraudes passaram de 0,17% para cerca de 9,1% do treino (cerca de 1 fraude para cada 10 normais).
 
 ## 3. Comparação entre os modelos
